@@ -17,7 +17,7 @@
       error_x: { type: "data", array: rows.map((r) => 2 * r.gap_se), color: css("--text-2") },
       marker: { color: rows.map((r) => grey.has(r.method) ? css("--muted") : css("--accent")) },
       hovertemplate: "%{y}: CV minus true %{x:+.4f}<extra></extra>" }],
-      base({ title: "CV score minus true score (IC points; bars ±2 standard errors)", zeroline: true },
+      base({ title: "CV minus true score (IC, ±2 SE)", zeroline: true },
            { automargin: true }, { showlegend: false, margin: { l: 16, r: 16, t: 8, b: 56 } }), cfg);
   }
 
