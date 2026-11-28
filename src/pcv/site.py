@@ -16,6 +16,7 @@ ICON = (
     "%3C/svg%3E"
 )
 HERE = Path(__file__).parent
+CHARTS = (HERE / "charts.js").read_text(encoding="utf-8")
 LAB = (HERE / "lab.html").read_text(encoding="utf-8")
 PAGE = Template((HERE / "page.html").read_text(encoding="utf-8"))
 REPO = "https://github.com/Dhirajdas18/purged-cv"
@@ -31,7 +32,19 @@ def lab_section(d: dict) -> str:
     lab = lab.replace("$paths", json.dumps({"picks": d.get("paths", {}).get("picks", [])},
                                            separators=(",", ":")))
     rest = {k: v for k, v in d.items() if k not in ("leak", "feat", "check", "sizing", "paths")}
-    return lab.replace("$data", json.dumps(rest, separators=(",", ":")))
+    return lab.replace("$data", json.dumps(rest, separators=(",", ":"))) + charts_js(d)
+
+
+def charts_js(d: dict) -> str:
+    """The results charts (charts.js), drawn in the browser from the saved numbers."""
+    chk, pth = d.get("check", {}), d.get("paths", {})
+    data = {"leak": d.get("leak", []), "feat": d.get("feat", []),
+            "check": {"cv": chk.get("cv", {}), "real": chk.get("real", {})},
+            "sizing": [r for r in d.get("sizing", []) if r["kind"] == "walk-forward"],
+            "paths": {k: pth.get(k, []) for k in ("names", "paths", "real")}}
+    return ('\n<script id="pcv-charts" type="application/json">'
+            + json.dumps(data, separators=(",", ":")) + "</script>\n"
+            "<script>\n" + CHARTS + "</script>")
 
 
 def method_section(_: dict) -> str:

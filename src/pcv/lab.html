@@ -66,6 +66,7 @@ fresh data from the same process. Average of 10 panels.</p>
 </div>
 <div id="k-bars" class="hbars" role="img" aria-label="Cross-validation score by method against the true score"></div>
 <p class="note" id="k-note" aria-live="polite"></p>
+<div id="c-leak" class="sim-chart short" role="img" aria-label="Chart: each method's cross-validation score minus the true score, with error bars, for the chosen model and case"></div>
 <script>
 (() => {
   const R = $leak, el = (id) => document.getElementById(id);
@@ -95,6 +96,7 @@ Which of the two predicts the real later score is the next test.</p>
   <thead><tr><th scope="col">Label length</th><th scope="col">Ridge, purged</th><th scope="col">Ridge, walk-forward</th><th scope="col">LightGBM, purged</th><th scope="col">LightGBM, walk-forward</th></tr></thead>
   <tbody></tbody>
 </table></div>
+<div id="c-feat" class="sim-chart" role="img" aria-label="Chart: mean daily rank IC by label length, purged 5-fold against walk-forward, for ridge and LightGBM"></div>
 <script>
 (() => {
   const F = $feat, f4 = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(4);
@@ -114,6 +116,7 @@ each method's favourite model per label length.</p>
   <thead><tr><th scope="col">Method</th><th scope="col">Mean CV IC</th><th scope="col">Mean miss</th><th scope="col">Rank agreement</th><th scope="col">Real IC of its picks</th></tr></thead>
   <tbody></tbody>
 </table></div>
+<div id="c-check" class="sim-chart tall" role="img" aria-label="Chart: each of 48 models' cross-validation IC against its real IC from Jan 2023 to Nov 2025, for purged and walk-forward"></div>
 <p class="note" id="c-note"></p>
 <script>
 (() => {
@@ -132,6 +135,7 @@ score: the leak. The reference model leaves h + 6 days.</p>
   <thead><tr><th scope="col">Label length</th><th scope="col">Model</th><th scope="col">IC, gap 1 day</th><th scope="col">IC, gap h</th><th scope="col">IC, reference gap</th><th scope="col">Gap 1 minus gap h</th></tr></thead>
   <tbody></tbody>
 </table></div>
+<div id="c-sizing" class="sim-chart tall" role="img" aria-label="Chart: walk-forward IC against the gap before the test block, one panel per label length, ridge and LightGBM"></div>
 <script>
 (() => {
   const S = $sizing, f4 = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(4);
@@ -151,6 +155,7 @@ picking the best of 12, the walk-forward score, and what it really made in Jan 2
   <thead><tr><th scope="col">Label length</th><th scope="col">Pick</th><th scope="col">Path mean</th><th scope="col">After haircut</th><th scope="col">Walk-forward</th><th scope="col">Real</th></tr></thead>
   <tbody></tbody>
 </table></div>
+<div id="c-paths" class="sim-chart" role="img" aria-label="Chart: for each of 48 models, the range of its 7 combinatorial path scores against its real later score"></div>
 <script>
 (() => {
   const P = $paths, f4 = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(4);
